@@ -37,7 +37,7 @@ class LatexHandler(BaseHTTPRequestHandler):
                 cmd = ["pdflatex", "-interaction=nonstopmode", "-no-shell-escape", main_file]
                 out = ""
                 for _ in range(2):
-                    p = subprocess.run(cmd, cwd=tmp, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
+                    p = subprocess.run(cmd, cwd=tmp, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
                     out = p.stdout.decode("utf-8", errors="replace")
                 pdf_path = os.path.join(tmp, os.path.splitext(main_file)[0] + ".pdf")
                 if os.path.exists(pdf_path):
